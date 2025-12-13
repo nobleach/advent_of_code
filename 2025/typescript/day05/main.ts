@@ -11,6 +11,10 @@ export function getGoodIngredientSet(
 
   ranges.forEach((ingredientRange) => {
     for (let i = ingredientRange[0]; i <= ingredientRange[1]; i++) {
+      console.info(
+        "DEBUGPRINT[177]: main.ts:14: freshIngredientSet=",
+        freshIngredientSet.size,
+      );
       freshIngredientSet.add(i);
     }
   });
