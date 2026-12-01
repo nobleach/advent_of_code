@@ -4,6 +4,24 @@ async function main() {
   console.log(part1(await input.text()));
 }
 
+export function getGoodIngredientSet(
+  ranges: Array<Array<number>>,
+): Set<number> {
+  const freshIngredientSet = new Set<number>();
+
+  ranges.forEach((ingredientRange) => {
+    for (let i = ingredientRange[0]; i <= ingredientRange[1]; i++) {
+      console.info(
+        "DEBUGPRINT[177]: main.ts:14: freshIngredientSet=",
+        freshIngredientSet.size,
+      );
+      freshIngredientSet.add(i);
+    }
+  });
+
+  return freshIngredientSet;
+}
+
 export function part1(input: string): number {
   let freshIngredients = 0;
   const [rawRanges, rawIngredients] = input.trim().split("\n\n");
@@ -18,19 +36,14 @@ export function part1(input: string): number {
     .map((r) => {
       const [lowerStr, upperStr] = r.trim().split("-");
 
-      return {
-        floor: Number(lowerStr),
-        ceiling: Number(upperStr),
-      };
+      return [Number(lowerStr), Number(upperStr)];
     });
 
-  ingredients.forEach((ing) => {
-    for (let i = 0; i < ranges.length; i++) {
-      const rng = ranges[i];
-      if (ing >= rng.floor && ing <= rng.ceiling) {
-        freshIngredients += 1;
-        break;
-      }
+  const freshIngredientSet = getGoodIngredientSet(ranges);
+
+  ingredients.forEach((ingredient) => {
+    if (freshIngredientSet.has(ingredient)) {
+      freshIngredients += 1;
     }
   });
 
