@@ -36,6 +36,10 @@ impl Cursor {
         // and return the total steps taken to get there
         steps
     }
+
+    fn sort(&mut self) {
+        todo!()
+    }
 }
 
 pub fn get_distance_traveled_in_waypoints(program: String) -> isize {
