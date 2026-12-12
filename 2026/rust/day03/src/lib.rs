@@ -37,24 +37,21 @@ fn part1(input: HashMap<isize, Vec<char>>) {
     let mut matrix = Matrix::new(input);
     let mut distance = 0;
 
+    let rows: Vec<isize> = matrix.grid.keys().copied().collect();
     // Iterate over every key in the Matrix
-    for (row, cols) in &matrix.grid {
-        // Get row and iterate
-        for (i, col) in cols.iter().enumerate() {
+    for row in rows {
+        let width = matrix.grid[&row].len();
+        for i in 0..width {
+            let col = matrix.grid[&row][i];
             match col {
-                '.' => matrix.move_to_coords(*row, i + 1),
+                '.' => matrix.move_to_coords(row, i + 1),
                 '#' => {
                     let next_corner = matrix.find_next_corner(i);
-                    // if we have a next_corner
-                    // get distance travelled
-                    // peek_at_coords down (unless we walk off matrix)
+                    let _ = next_corner;
                 }
-                _ => matrix.move_to_coords(*row + 1, 0),
+                _ => matrix.move_to_coords(row + 1, 0),
             }
         }
-        // Set position of row
-        matrix.row = *row
-        // Reset position of column
     }
 }
 
