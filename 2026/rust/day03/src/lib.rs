@@ -24,6 +24,13 @@ impl Matrix {
     fn peek_at_coords(&self, row: isize, col: usize) -> Option<&char> {
         self.grid.get(&row).and_then(|r| r.get(col))
     }
+
+    fn find_next_corner(&self, col: usize) -> Option<isize> {
+        // using the current position,
+        // walk forward and look for the next '#'
+        // return that col position
+        todo!()
+    }
 }
 
 fn part1(input: HashMap<isize, Vec<char>>) {
@@ -36,7 +43,13 @@ fn part1(input: HashMap<isize, Vec<char>>) {
         for (i, col) in cols.iter().enumerate() {
             match col {
                 '.' => matrix.move_to_coords(*row, i + 1),
-                '#' => matrix.peek_at_coords(row, col),
+                '#' => {
+                    let next_corner = matrix.find_next_corner(i);
+                    // if we have a next_corner
+                    // get distance travelled
+                    // peek_at_coords down (unless we walk off matrix)
+                }
+                _ => matrix.move_to_coords(*row + 1, 0),
             }
         }
         // Set position of row
